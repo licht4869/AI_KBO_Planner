@@ -2,7 +2,7 @@
 
 자연어로 응원 구단, 관람 가능한 날짜, 출발지·시각, 경기 시작 전 여유 시간을 입력하면 경기 후보마다 자동차 이동과 도착 마감을 비교한다. 추천 일정에서 경기, 이동 구간, 예상 도착, 구장 예보와 판단 근거를 확인하고 관람 종료 시각을 직접 정해 저장할 수 있다.
 
-**제출 문서** · [요구사항 정의서](#requirements) · [Agent 설계 문서](#agent) · [Tool 정의서](#tools) · [API 명세서](#api) · [검증 결과](#verification) · [셀프 체크리스트](#checklist)
+**바로가기** · [기능별 실행 화면](#screenshots) · [요구사항 정의서](#requirements) · [Agent 설계 문서](#agent) · [Tool 정의서](#tools) · [API 명세서](#api) · [검증 결과](#verification) · [셀프 체크리스트](#checklist)
 
 ## 실행
 
@@ -16,9 +16,9 @@ python -m venv .venv
 
 [플래너 열기](http://127.0.0.1:8000/) · [대화형 API 문서](http://127.0.0.1:8000/docs) · [등록 Tool 스키마](http://127.0.0.1:8000/api/tools)
 
-VS Code **Live Server**에서도 모든 화면을 사용할 수 있다. 프로젝트 폴더 전체를 열고 위 FastAPI 서버를 실행한 상태에서 **Go Live**를 누른다. Live Server는 `frontend/`를 제공하고 `/api` 요청은 FastAPI의 8000번 포트로 전달한다. 설정 변경 전에 열어 둔 Live Server는 **Stop Live Server → Go Live**로 한 번 재시작한다.
+VS Code **Live Server**에서도 모든 화면을 사용할 수 있다. 프로젝트 폴더 전체를 열고 위 FastAPI 서버를 실행한 상태에서 **Go Live**를 누른다. 기본 포트에서는 `http://127.0.0.1:5500/`로 접속한다. Live Server는 `frontend/`를 웹 루트로 제공하고 `/api` 요청은 FastAPI의 8000번 포트로 전달한다. 설정 변경 전에 열어 둔 Live Server는 **Stop Live Server → Go Live**로 한 번 재시작한다.
 
-첫 화면의 **테스트 데이터** 모드에서는 키 없이 예시 질문을 실행할 수 있다. 기준일은 2026-11-19 KST다. 화면에서 **실제 API**를 선택하면 서버 시각과 실연동 어댑터를 사용한다. 데이터베이스는 최초 실행 시 `data/planner.sqlite3`에 생성된다. 로컬 단일 프로세스용 서비스이며 브라우저가 보관한 세션 ID로 대화·목록을 구분한다.
+첫 화면의 **테스트 데이터** 모드에서는 키 없이 예시 질문을 실행할 수 있다. 기준일은 2026-11-19 KST이며 데모 경기 제공 기간은 11월 19~30일이다. 요청 기간이 이 범위를 벗어나면 조회 가능한 구간을 안내한다. 화면에서 **실제 API**를 선택하면 서버 시각과 실연동 어댑터를 사용한다. 데이터베이스는 최초 실행 시 `data/planner.sqlite3`에 생성된다. 로컬 단일 프로세스용 서비스이며 브라우저가 보관한 세션 ID로 대화·목록을 구분한다.
 
 ### 키 설정
 
@@ -57,23 +57,173 @@ VS Code **Live Server**에서도 모든 화면을 사용할 수 있다. 프로�
 ```powershell
 .\.venv\Scripts\python.exe -m tests.verify
 .\.venv\Scripts\python.exe -m tests.verify_providers
+.\.venv\Scripts\python.exe -m tests.verify_checklist
 ```
 
 [입력·기대·실제 응답·호출 순서·소요 시간](docs/evidence/scenarios.json) · [정상 요청 전체 로그](docs/evidence/normal-log.json) · [재계획 전체 로그](docs/evidence/replan-log.json)
 
 별도 어댑터 시험 5건은 HTTP 응답을 모의해 웹 검색 결과의 출처·KST 날짜·구단 검증, 경로 이동 시간 누락, 빈 장소·쿼터 초과, 예보 자료·범위, GMS Tool 호출 스키마를 검사한다.
 
-### 화면 증빙
+<a id="screenshots"></a>
 
-[데스크톱 홈](docs/screenshots/01-home.png) · [모바일 홈](docs/screenshots/02-mobile.png) · [추천 일정 대화](docs/screenshots/03-conversation.png) · [저장한 일정](docs/screenshots/04-plans.png) · [실행 타임라인](docs/screenshots/05-timeline.png) · [FastAPI 문서](docs/screenshots/06-openapi.png)
+## 기능별 실행 화면
 
-브라우저 확인 중 기존 Swagger UI 번들이 OpenAPI 3.1 문서를 표시하지 못하는 문제를 발견해 호환되는 로컬 번들로 교체했다.
+토요일 한화 홈경기를 요청한 결과다. 대전역에서 16:00에 출발하면 16:25 도착 예정이고, 16:30 마감까지 5분이 남는다.
+
+![직관 추천 결과에 표시된 경기, 출발·도착·마감 시각과 일정 저장 버튼](docs/screenshots/03-conversation.png)
+
+아래에서 기능명을 펼치면 실행 화면을 볼 수 있다. 2026-11-20에 임시 SQLite와 Chromium으로 촬영했다. 경기·경로·예보는 테스트 데이터이며 캘린더는 로컬 제공자를 사용했다. 키 누락과 모델 판단 화면의 검증 조건은 각 사진에 표시했다.
+
+<details>
+<summary>첫 화면과 모바일 메뉴</summary>
+
+**응원 구단과 데이터 모드를 선택하고 예시 질문으로 대화를 시작한다.**
+
+![응원 구단과 데이터 모드를 선택하고 예시 질문으로 대화를 시작한다.](docs/screenshots/01-home.png)
+
+**모바일에서는 메뉴 버튼으로 관람 조건과 다른 화면을 연다.**
+
+![모바일에서는 메뉴 버튼으로 관람 조건과 다른 화면을 연다.](docs/screenshots/02-mobile.png)
+
+</details>
+
+<details>
+<summary>경기 검색과 후속 대화</summary>
+
+**11월 29일~12월 2일을 검색하면 경기 목록 아래에 데모로 확인한 기간(11월 29~30일)이 나온다.**
+
+![11월 29일~12월 2일을 검색하면 경기 목록 아래에 데모로 확인한 기간(11월 29~30일)이 나온다.](docs/screenshots/16-schedule-range.png)
+
+**구단만 입력하면 빠진 날짜·출발 장소·시각·도착 여유를 되묻는다.**
+
+![구단만 입력하면 빠진 날짜·출발 장소·시각·도착 여유를 되묻는다.](docs/screenshots/21-clarify.png)
+
+**주말 계획에서 출발만 30분 늦추자 일요일 16:55 도착으로 추천이 바뀌었다.**
+
+![주말 계획에서 출발만 30분 늦추자 일요일 16:55 도착으로 추천이 바뀌었다.](docs/screenshots/22-follow-up.png)
+
+**사용법 질문에는 경기 조회 없이 예시 입력을 안내한다.**
+
+![사용법 질문에는 경기 조회 없이 예시 입력을 안내한다.](docs/screenshots/25-help.png)
+
+</details>
+
+<details>
+<summary>식당 경유와 구장 날씨</summary>
+
+**이동 경로를 펼치면 식당을 거치는 두 구간의 출발·도착 시각과 거리를 확인할 수 있다.**
+
+![이동 경로를 펼치면 식당을 거치는 두 구간의 출발·도착 시각과 거리를 확인할 수 있다.](docs/screenshots/17-meal-route.png)
+
+**구장 예보에서 발표 시각, 대상 시각, 강수 확률과 기온을 확인한다.**
+
+![구장 예보에서 발표 시각, 대상 시각, 강수 확률과 기온을 확인한다.](docs/screenshots/20-forecast.png)
+
+</details>
+
+<details>
+<summary>일정 저장·상세·수정·삭제</summary>
+
+**추천을 저장할 때 실제 관람 종료 예정 시각을 입력한다.**
+
+![추천을 저장할 때 실제 관람 종료 예정 시각을 입력한다.](docs/screenshots/23-save.png)
+
+**저장한 일정의 상세를 열어 경기와 이동 계획을 다시 확인한다.**
+
+![저장한 일정의 상세를 열어 경기와 이동 계획을 다시 확인한다.](docs/screenshots/04-plans.png)
+
+**수정 창에서 구장과 출발·경기 시작·종료 시각을 변경할 수 있다.**
+
+![수정 창에서 구장과 출발·경기 시작·종료 시각을 변경할 수 있다.](docs/screenshots/18-edit.png)
+
+**삭제할 일정을 확인한 뒤 목록에서 제거한다.**
+
+![삭제할 일정을 확인한 뒤 목록에서 제거한다.](docs/screenshots/19-delete.png)
+
+</details>
+
+<details>
+<summary>캘린더 등록과 조회</summary>
+
+**저장한 계획에서 로컬 캘린더 등록 내용을 확인한다.**
+
+![저장한 계획에서 로컬 캘린더 등록 내용을 확인한다.](docs/screenshots/24-register.png)
+
+**등록 후 캘린더에서 날짜 범위를 조회하면 해당 일정이 표시된다.**
+
+![등록 후 캘린더에서 날짜 범위를 조회하면 해당 일정이 표시된다.](docs/screenshots/07-calendar.png)
+
+</details>
+
+<details>
+<summary>실행 로그·재계획·Agent 판단</summary>
+
+**실행 로그에서 요청별 타임라인을 열어 단계와 Tool 호출 순서를 확인한다.**
+
+![실행 로그에서 요청별 타임라인을 열어 단계와 Tool 호출 순서를 확인한다.](docs/screenshots/05-timeline.png)
+
+**도착 마감을 맞출 수 없는 요청에서 다음 후보로 넘어가는 재계획 지점을 확인한다.**
+
+![도착 마감을 맞출 수 없는 요청에서 다음 후보로 넘어가는 재계획 지점을 확인한다.](docs/screenshots/15-replan.png)
+
+**Planner가 넘긴 작업과 Worker의 수행 결과를 순서대로 볼 수 있다.**
+
+![Planner가 넘긴 작업과 Worker의 수행 결과를 순서대로 볼 수 있다.](docs/screenshots/08-worker.png)
+
+**로그 평가에서 경고와 근거 이벤트의 순번을 확인한다.**
+
+![로그 평가에서 경고와 근거 이벤트의 순번을 확인한다.](docs/screenshots/09-audit.png)
+
+**GMS 응답을 모의한 도움말 요청이다. 이벤트 상세에 선택한 의도(help)가, 본문에 분류 근거가 표시된다.**
+
+![GMS 응답을 모의한 도움말 요청이다. 이벤트 상세에 선택한 의도(help)가, 본문에 분류 근거가 표시된다.](docs/screenshots/26-model-intent.png)
+
+</details>
+
+<details>
+<summary>규정·선수 지식 검색</summary>
+
+**인필드 플라이 질문의 검색 결과에서 근거 문서의 출처와 인용 본문을 펼쳤다.**
+
+![인필드 플라이 질문의 검색 결과에서 근거 문서의 출처와 인용 본문을 펼쳤다.](docs/screenshots/10-rag.png)
+
+</details>
+
+<details>
+<summary>처리 중·부분 실패·키 누락</summary>
+
+**응답을 기다리는 동안 처리 중 상태를 표시한다.**
+
+![응답을 기다리는 동안 처리 중 상태를 표시한다.](docs/screenshots/11-processing.png)
+
+**11월 23일 데모 예보가 누락되어도 이동 계획은 제공된다.**
+
+![11월 23일 데모 예보가 누락되어도 이동 계획은 제공된다.](docs/screenshots/12-partial-forecast.png)
+
+**별도 서버에서 키를 비우고 실제 API 모드로 요청해 GMS_KEY 설정 안내를 확인했다.**
+
+![별도 서버에서 키를 비우고 실제 API 모드로 요청해 GMS_KEY 설정 안내를 확인했다.](docs/screenshots/13-key-missing.png)
+
+</details>
+
+<details>
+<summary>API 명세와 등록 Tool</summary>
+
+**FastAPI의 /docs에서 대화·계획·로그·캘린더 API를 확인한다.**
+
+![FastAPI의 /docs에서 대화·계획·로그·캘린더 API를 확인한다.](docs/screenshots/06-openapi.png)
+
+**/api/tools는 등록된 외부·로컬 Tool의 입력과 출력 스키마를 JSON으로 제공한다.**
+
+![/api/tools는 등록된 외부·로컬 Tool의 입력과 출력 스키마를 JSON으로 제공한다.](docs/screenshots/14-tool-registry.png)
+
+</details>
 
 <a id="agent"></a>
 
 ## Agent 설계 문서
 
-1. **요청 분석** — 인사·사용법은 즉시 응답한다. 관람 요청은 날짜, 구단, 홈·원정, 출발 위치·시각, 마감 여유와 식사 조건을 추출한다. 필수 조건이나 장소 선택이 필요하면 되묻는다. 경기 Tool 단독 조회의 날짜 기본값은 오늘부터 7일이며, 대화에서는 관람일을 확인한다.
+1. **요청 분석** — 인사·사용법은 즉시 응답한다. 관람 요청은 날짜, 구단, 홈·원정, 출발 위치·시각, 마감 여유와 식사 조건을 추출한다. 필수 조건이나 장소 선택이 필요하면 되묻는다. 경기 목록만 요청하면 기준일부터 7일을 조회한다. 이동 계획을 요청하면 관람일 등 빠진 필수 조건을 되묻는다.
 2. **계획과 실행** — LangGraph 상태에 조건, Tool 순서·입력 출처, 후보, 진행 위치, 호출 결과를 둔다. 경기 ID와 구장 좌표를 경로 조회에 넘긴다. 식당을 경유하면 첫 이동의 예상 도착에 식사 시간을 더해 두 번째 이동을 조회한다. 구장 ID와 경기 시각은 예보 입력이다.
 3. **판단** — 도착 마감은 경기 시작에서 도착 여유를 뺀 시각이다. 출발 시각에 이동·체류·합의한 여유를 더한 예상 도착이 마감과 같거나 빠르면 충족이다. 초 단위로 비교한다. 필수 값 누락은 판단 보류, 예보 단독 실패는 보조 정보 누락으로 표시한다.
 4. **재계획과 응답** — 허용한 조건에서 다음 후보를 최대 3회 평가한다. 이전과 같은 Tool·입력은 캐시하고 새 출발 시각에는 새 경로를 조회한다. 평가 내역, 미리보기, 보조 자료, 출처, 안내 문구를 응답에 보낸다. 세션·모드별 SQLite 맥락에는 직전 요청과 답변, 조건, 선택 후보와 미리보기, 재사용 가능한 결과가 남는다.
@@ -89,7 +239,7 @@ VS Code **Live Server**에서도 모든 화면을 사용할 수 있다. 프로�
 | `replan / repair` | 미충족 결과·남은 대안 또는 로거의 경고 | 다음 후보·출발안 또는 재구성한 작업 목록. 후보 평가 또는 경고 발생 단계로 복귀 |
 | `finish / respond` | 후보 소진·상한 또는 이미 정해진 결과 | 종료 사유·추가 질문·추천을 반환. 요청 종료 시 감사 판정과 맥락을 저장 |
 
-실제 API 모드에서 Planner는 규칙으로 분류하기 어려운 발화만 GMS로 해석한다. 경기 웹 검색은 별도의 외부 Tool 호출이다. Worker는 허용된 식당 검색어 대안이 있고 첫 실패가 `NO_RESULT`, `NOT_FOUND`, `INVALID_INPUT`일 때 모델에 재시도·생략·재계획을 묻는다. 로깅 Agent는 원본 이벤트를 그대로 저장하고, 규칙 판정이 이상인 실연동 요청에서만 모델에 원인 진단을 요청한다. 모델을 사용하지 않는 정상 경로와 구조 변경 전후 수치는 아래 심화 기능 비교표에서 확인할 수 있다.
+실제 API 모드에서 Planner는 규칙으로 분류하기 어려운 발화만 GMS로 해석한다. 모델이 의도를 분류하면 로그의 decision 이벤트에 선택값(output.intent)과 사용자의 요청에서 파악한 근거(reason)를 기록한다. 경기 웹 검색은 별도의 외부 Tool 호출이다. Worker는 허용된 식당 검색어 대안이 있고 첫 실패가 `NO_RESULT`, `NOT_FOUND`, `INVALID_INPUT`일 때 모델에 재시도·생략·재계획을 묻는다. 로깅 Agent는 원본 이벤트를 그대로 저장하고, 규칙 판정이 이상인 실연동 요청에서만 모델에 원인 진단을 요청한다. 모델을 사용하지 않는 정상 경로와 구조 변경 전후 수치는 아래 심화 기능 비교표에서 확인할 수 있다.
 
 Planner의 `planner_task`에는 `tool, arguments, fixed, alternatives`가, Worker의 `worker_result`에는 `tool, action, attempts, error_code`가 들어간다. 저장된 이벤트가 일부 누락되면 감사 결과를 판정 보류로 둔다. 같은 세션·모드에서 성공한 Tool 결과는 최대 80건을 유지하고, 실연동에서는 300초 이내만 재사용한다. 캘린더는 매번 조회한다. [그래프와 메모리](backend/agent.py) · [작업 정의](backend/planner.py) · [실행·캐시](backend/worker.py) · [이벤트](backend/events.py)
 
@@ -174,11 +324,11 @@ HTTP 422는 잘못된 입력·시각 순서, 404는 해당 세션에서 찾을 �
 | F3003 | tools.drive | 경기 ID, 출발 시각별 이동 초·미터 |
 | F3004 | tools.search, tools.forecast | 장소명·주소·링크·빈 결과, 구장 격자·경기 시각의 보조 예보 |
 | F3005 | backend/agent.py | 날짜·구단·출발·도착·식사 조건과 추가 질문 |
-| F3006 | agent.plan | 작업 순서와 입력 출처, 사용법 요청 분기 |
+| F3006 | planner.plan, agent.analyse | 작업 순서와 입력 출처, 사용법 요청 분기 |
 | F3007 | agent.discover/evaluate | 후보·좌표 연결, 부분 실패 처리 |
 | F3008 | agent.evaluate | 제한 시간, 충족·미충족·보류 |
 | F3009 | agent.replan | 3회 상한과 입력별 캐시 |
-| F3010 | agent.run_chat, store.sessions | 세션·모드 격리와 필드 단위 갱신 |
+| F3010 | agent.run_chat, SQLite sessions 테이블 | 세션·모드 격리와 필드 단위 갱신 |
 | F3011 | agent.evaluate/finish, frontend/app.js | 일정·경로·판단·보조 자료와 제외 사유 |
 | F3012 | backend/events.py | 요청별 순번, Tool·단계·재계획 기록 |
 | F3013 | events.log_event | 독립 SQLite 구독자, 분리 실행 |
@@ -196,7 +346,7 @@ HTTP 422는 잘못된 입력·시각 순서, 404는 해당 세션에서 찾을 �
 | NF3002 | tools.request, events.sanitize, main.invalid_input | 제공자·입력 오류 정제와 설정 키 값 마스킹 |
 | NF3003 | tools.call_tool, agent.evaluate | 예보 실패 시에도 경로 전달 |
 | NF3004 | agent.after_evaluate | 초기 1회 + 재계획 3회 |
-| NF3005 | docs/evidence/scenarios.json, agent.invoke | 전체 요청 시간 실측, 같은 세션의 유효한 검색 결과 재사용 |
+| NF3005 | docs/evidence/scenarios.json, worker.execute | 전체 요청 시간 실측, 같은 세션의 유효한 검색 결과 재사용 |
 | NF3006 | frontend/, backend/ | 화면, Agent, Tool, 이벤트, 저장소 분리 |
 | NF3007 | docs/providers.md | 공식 출처·계정 한도·이용 조건 |
 
@@ -204,7 +354,7 @@ HTTP 422는 잘못된 입력·시각 순서, 404는 해당 세션에서 찾을 �
 
 - **NF3001·NF3002** — 현재 사용 중인 키 3개의 원문 및 URL 인코딩 값을 소스·설정 예시·제출 자료에서 검색해 일치 0건을 확인했다. 실제 비밀 설정 파일과 런타임 DB는 제출 대상에서 제외한다. 계획 수정과 이벤트에 가상 키를 넣어 저장 응답·중첩 데이터의 마스킹을 검사했다. FastAPI는 `frontend/`만 사이트 파일로 제공한다. VS Code Live Server로 화면을 미리 볼 때도 같은 폴더를 루트로 사용하도록 설정했다. 기존 Live Server는 재시작 후 적용된다.
 - **NF3003·NF3004** — 예보 어댑터에 내부 예외를 발생시켜도 이동 계획이 반환됐고 예외 원문은 응답에서 발견되지 않았다. 미충족 시나리오는 최초 평가와 재계획 3회 후 종료됐다. 호출 한도를 초과한 예보 Tool은 같은 요청 안의 나머지 후보에서 추가 호출 0회였다.
-- **NF3005** — 임시 SQLite DB를 사용하는 FastAPI에서 전체 요청을 측정했다. 키 없이 재현하는 시나리오 10건은 9.6~238.0ms였다. 실제 GMS에 “2025년 10월 29일 한화 홈경기 일정 알려줘”를 보낸 결과, 같은 세션의 첫 요청은 15.25초, 반복 요청은 2.73초였다. 두 응답 모두 경기 1건을 반환했고 반복 요청에서 경기 검색 Tool 결과 재사용을 확인했다. PDF에는 초 단위 합격선이 없으며 이 수치는 단일 사용자 표본이다. [시나리오별 측정값](docs/evidence/scenarios.json)
+- **NF3005** — 임시 SQLite DB를 사용하는 FastAPI에서 전체 요청을 측정했다. 구조 변경 전 측정은 9.6~238.0ms였고, 링크한 심화 구조의 시나리오 기록 10건은 10.7~394.7ms였다. 실제 GMS에 “2025년 10월 29일 한화 홈경기 일정 알려줘”를 보낸 결과, 같은 세션의 첫 요청은 15.25초, 반복 요청은 2.73초였다. 두 응답 모두 경기 1건을 반환했고 반복 요청에서 경기 검색 Tool 결과 재사용을 확인했다. PDF에는 초 단위 합격선이 없으며 이 수치는 단일 사용자 표본이다. [시나리오별 측정값](docs/evidence/scenarios.json)
 - **NF3006·NF3007** — 화면은 Fetch로 FastAPI를 호출하며 Agent·Tool·이벤트·SQLite는 별도 모듈이다. 공급자별 인증, 출처 링크, 쿼터, 이용 조건과 실제 호출 결과를 문서에 기록했다. 개인 계정의 잔여 쿼터와 계약별 추가 조건은 계정 화면에서 확인해야 한다. [외부 API와 데이터 출처](docs/providers.md)
 
 ## 참조 범위와 제출 상태
@@ -272,7 +422,7 @@ HTTP 422는 잘못된 입력·시각 순서, 404는 해당 세션에서 찾을 �
 | 19 | 저장·충돌 | 통과 | 동일 요청 동시 저장은 한 ID였고, 시간이 겹치는 별도 계획도 저장되며 conflicts에 기존 ID를 반환했다. [증빙](tests/verify.py) |
 | 20 | 화면 수정·삭제 | 통과 | 브라우저에서 구장을 수정해 목록에 반영된 것을 확인하고 삭제 후 빈 목록을 확인했다. [증빙](docs/screenshots/04-plans.png) |
 | 21 | API·화면 연결 | 통과 | OpenAPI와 요청·응답 모델을 대조했다. 브라우저 대화 결과와 계획 저장·수정·삭제를 확인했다. [증빙](docs/screenshots/06-openapi.png) |
-| 22 | 처리 상태·실패·재계획 화면 | 통과 | 처리 중, 예보 누락, GMS 키 누락, 재계획 지점을 화면으로 확인했다. 캡처 11·12·13·15 참조. [증빙](docs/screenshots/15-replan.png) |
+| 22 | 처리 상태·실패·재계획 화면 | 통과 | 처리 중, 예보 누락, GMS 키 누락, 재계획 지점을 화면으로 확인했다. 기능별 실행 화면의 처리 중·부분 실패·키 누락·재계획 사진 참조. [증빙](docs/screenshots/15-replan.png) |
 | 23 | 대표 시나리오 5종 | 통과 | 10건에서 답변·순번·도구·재계획·시간을 기록했다. 테스트 실행 10.5~362.6ms, 기대 상태·재계획 횟수 일치. [증빙](docs/evidence/scenario-traces.json) |
 | 24 | 전체 로그 샘플 | 통과 | 정상 요청과 재계획 요청의 전체 로그를 각각 normal-log.json과 replan-log.json에 첨부했다. [증빙](docs/evidence/normal-log.json) |
 | 25 | 키·오류 노출 | 통과 | 제출 파일에서 설정 키 원문·URL 인코딩 일치 0건. 입력·이벤트 마스킹과 키 미설정 화면을 확인했다. [증빙](docs/screenshots/13-key-missing.png) |
