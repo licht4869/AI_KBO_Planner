@@ -1,0 +1,503 @@
+{
+  "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+  "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+  "answer": "11월 21일 LG @ 한화 · 대전역에서 16:00 출발하면 대전 한화생명 볼파크에 16:25:00 도착 예정입니다. 도착 마감은 16:30이고 경기는 17:00에 시작합니다.",
+  "status": "ready",
+  "preview": {
+    "game_id": "demo-2026-11-21",
+    "game": "LG @ 한화",
+    "stadium": "대전 한화생명 볼파크",
+    "game_start": "2026-11-21T17:00:00+09:00",
+    "date": "2026-11-21",
+    "origin": "대전역",
+    "start": "2026-11-21T16:00:00+09:00",
+    "arrival": "2026-11-21T16:25:00+09:00",
+    "deadline": "2026-11-21T16:30:00+09:00",
+    "route": [
+      {
+        "to": "대전 한화생명 볼파크",
+        "departure": "2026-11-21T16:00:00+09:00",
+        "arrival": "2026-11-21T16:25:00+09:00",
+        "seconds": 1500,
+        "meters": 3200,
+        "source": "테스트 데이터 · 카카오모빌리티",
+        "url": "https://developers.kakaomobility.com/guide/navi-api/future"
+      }
+    ],
+    "forecast": {
+      "ok": true,
+      "data": {
+        "stadium_id": "daejeon",
+        "name": "대전 한화생명 볼파크",
+        "address": "대전광역시 중구 대종로 373",
+        "base_time": "2026-11-19T11:00:00+09:00",
+        "at": "2026-11-21T17:00:00+09:00",
+        "pop": 20,
+        "temperature": 17.0,
+        "precipitation_type": null,
+        "url": "https://www.data.go.kr/data/15084084/openapi.do"
+      },
+      "source": "테스트 데이터 · 기상청 단기예보",
+      "fetched_at": "2026-11-20T11:11:22.989111+09:00",
+      "worker": {
+        "tool": "get_stadium_forecast",
+        "action": "completed",
+        "attempts": 1,
+        "error_code": null
+      }
+    },
+    "sources": [
+      "테스트 데이터",
+      "테스트 데이터 · 카카오모빌리티",
+      "테스트 데이터 · 기상청 단기예보"
+    ],
+    "notes": [],
+    "result": "충족",
+    "slack_seconds": 300,
+    "allowed_seconds": 1800
+  },
+  "events": [
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.903666+09:00",
+      "sequence": 1,
+      "kind": "stage_enter",
+      "stage": "analyse"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.909345+09:00",
+      "sequence": 2,
+      "kind": "decision",
+      "stage": "analyse",
+      "reason": "관람 조건과 선호 확인 · 일정 조회",
+      "input": {
+        "meal": "none",
+        "buffer_minutes": 0,
+        "date_from": "2026-11-21",
+        "date_to": "2026-11-21",
+        "team": "한화",
+        "home": true,
+        "origin": "대전역",
+        "departure": "16:00",
+        "departures": [],
+        "margin": 30
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.909345+09:00",
+      "sequence": 3,
+      "kind": "stage_exit",
+      "stage": "analyse"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.909345+09:00",
+      "sequence": 4,
+      "kind": "stage_enter",
+      "stage": "plan"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.925288+09:00",
+      "sequence": 5,
+      "kind": "decision",
+      "stage": "plan",
+      "reason": "요청 처리에 필요한 작업 목록 구성",
+      "output": [
+        {
+          "tool": "find_kbo_games",
+          "from": "확정 날짜 범위·구단·홈/원정 조건"
+        },
+        {
+          "tool": "estimate_drive",
+          "from": "경기 ID·확인된 구장 좌표·출발 시각"
+        },
+        {
+          "tool": "get_stadium_forecast",
+          "from": "경기 구장 ID·경기 시작 시각"
+        }
+      ]
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.925288+09:00",
+      "sequence": 6,
+      "kind": "stage_exit",
+      "stage": "plan"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.925288+09:00",
+      "sequence": 7,
+      "kind": "stage_enter",
+      "stage": "discover"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.940154+09:00",
+      "sequence": 8,
+      "kind": "planner_task",
+      "stage": "planner",
+      "tool": "find_kbo_games",
+      "output": {
+        "tool": "find_kbo_games",
+        "arguments": {
+          "start_date": "2026-11-21",
+          "end_date": "2026-11-21",
+          "team": "한화",
+          "home_only": true
+        },
+        "fixed": [
+          "start_date",
+          "end_date",
+          "team",
+          "home_only"
+        ],
+        "alternatives": []
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.940154+09:00",
+      "sequence": 9,
+      "kind": "tool_request",
+      "stage": "worker",
+      "tool": "find_kbo_games",
+      "input": {
+        "start_date": "2026-11-21",
+        "end_date": "2026-11-21",
+        "team": "한화",
+        "home_only": true
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.940154+09:00",
+      "sequence": 10,
+      "kind": "tool_result",
+      "stage": "worker",
+      "tool": "find_kbo_games",
+      "output": {
+        "ok": true,
+        "data": {
+          "games": [
+            {
+              "id": "demo-2026-11-21",
+              "home": "한화",
+              "away": "LG",
+              "start": "2026-11-21T17:00:00+09:00",
+              "confirmed": true,
+              "status": "scheduled",
+              "stadium_id": "daejeon",
+              "venue_name": "대전 한화생명 볼파크",
+              "venue_id": null,
+              "source_url": null
+            }
+          ],
+          "start_date": "2026-11-21",
+          "end_date": "2026-11-21",
+          "url": "https://www.koreabaseball.com/Schedule/Schedule.aspx"
+        },
+        "source": "테스트 데이터 · SSAFY GMS 웹 검색",
+        "fetched_at": "2026-11-20T11:11:22.940154+09:00"
+      },
+      "success": true,
+      "duration_ms": 0
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.940154+09:00",
+      "sequence": 11,
+      "kind": "worker_result",
+      "stage": "worker",
+      "tool": "find_kbo_games",
+      "output": {
+        "tool": "find_kbo_games",
+        "action": "completed",
+        "attempts": 1,
+        "error_code": null
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.955735+09:00",
+      "sequence": 12,
+      "kind": "stage_exit",
+      "stage": "discover"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.955735+09:00",
+      "sequence": 13,
+      "kind": "stage_enter",
+      "stage": "evaluate"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.955735+09:00",
+      "sequence": 14,
+      "kind": "planner_task",
+      "stage": "planner",
+      "tool": "estimate_drive",
+      "output": {
+        "tool": "estimate_drive",
+        "arguments": {
+          "game_id": "demo-2026-11-21",
+          "origin": [
+            127.4327435,
+            36.3314374
+          ],
+          "destination": [
+            127.43127,
+            36.31618
+          ],
+          "departure": "2026-11-21T16:00:00+09:00"
+        },
+        "fixed": [
+          "game_id",
+          "origin",
+          "destination",
+          "departure"
+        ],
+        "alternatives": []
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.972416+09:00",
+      "sequence": 15,
+      "kind": "tool_request",
+      "stage": "worker",
+      "tool": "estimate_drive",
+      "input": {
+        "game_id": "demo-2026-11-21",
+        "origin": [
+          127.4327435,
+          36.3314374
+        ],
+        "destination": [
+          127.43127,
+          36.31618
+        ],
+        "departure": "2026-11-21T16:00:00+09:00"
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.972416+09:00",
+      "sequence": 16,
+      "kind": "tool_result",
+      "stage": "worker",
+      "tool": "estimate_drive",
+      "output": {
+        "ok": true,
+        "data": {
+          "game_id": "demo-2026-11-21",
+          "seconds": 1500,
+          "meters": 3200,
+          "departure": "2026-11-21T16:00:00+09:00",
+          "url": "https://developers.kakaomobility.com/guide/navi-api/future"
+        },
+        "source": "테스트 데이터 · 카카오모빌리티",
+        "fetched_at": "2026-11-20T11:11:22.972416+09:00"
+      },
+      "success": true,
+      "duration_ms": 0
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.972416+09:00",
+      "sequence": 17,
+      "kind": "worker_result",
+      "stage": "worker",
+      "tool": "estimate_drive",
+      "output": {
+        "tool": "estimate_drive",
+        "action": "completed",
+        "attempts": 1,
+        "error_code": null
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.972416+09:00",
+      "sequence": 18,
+      "kind": "planner_task",
+      "stage": "planner",
+      "tool": "get_stadium_forecast",
+      "output": {
+        "tool": "get_stadium_forecast",
+        "arguments": {
+          "stadium_id": "daejeon",
+          "at": "2026-11-21T17:00:00+09:00"
+        },
+        "fixed": [
+          "stadium_id",
+          "at"
+        ],
+        "alternatives": []
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.989111+09:00",
+      "sequence": 19,
+      "kind": "tool_request",
+      "stage": "worker",
+      "tool": "get_stadium_forecast",
+      "input": {
+        "stadium_id": "daejeon",
+        "at": "2026-11-21T17:00:00+09:00"
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.989111+09:00",
+      "sequence": 20,
+      "kind": "tool_result",
+      "stage": "worker",
+      "tool": "get_stadium_forecast",
+      "output": {
+        "ok": true,
+        "data": {
+          "stadium_id": "daejeon",
+          "name": "대전 한화생명 볼파크",
+          "address": "대전광역시 중구 대종로 373",
+          "base_time": "2026-11-19T11:00:00+09:00",
+          "at": "2026-11-21T17:00:00+09:00",
+          "pop": 20,
+          "temperature": 17.0,
+          "precipitation_type": null,
+          "url": "https://www.data.go.kr/data/15084084/openapi.do"
+        },
+        "source": "테스트 데이터 · 기상청 단기예보",
+        "fetched_at": "2026-11-20T11:11:22.989111+09:00"
+      },
+      "success": true,
+      "duration_ms": 0
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:22.989111+09:00",
+      "sequence": 21,
+      "kind": "worker_result",
+      "stage": "worker",
+      "tool": "get_stadium_forecast",
+      "output": {
+        "tool": "get_stadium_forecast",
+        "action": "completed",
+        "attempts": 1,
+        "error_code": null
+      }
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:23.004954+09:00",
+      "sequence": 22,
+      "kind": "stage_exit",
+      "stage": "evaluate"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:23.009637+09:00",
+      "sequence": 23,
+      "kind": "stage_enter",
+      "stage": "respond"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:23.009637+09:00",
+      "sequence": 24,
+      "kind": "stage_exit",
+      "stage": "respond"
+    },
+    {
+      "session_id": "331cf303-98a7-469f-a2e0-d1ca79891658",
+      "request_id": "a3dcd383-9483-4569-a306-8d1c929bd61e",
+      "at": "2026-11-20T11:11:23.022511+09:00",
+      "sequence": 25,
+      "kind": "audit",
+      "stage": "logger",
+      "output": {
+        "status": "normal",
+        "warnings": [],
+        "diagnosis": null
+      }
+    }
+  ],
+  "conditions": {
+    "meal": "none",
+    "buffer_minutes": 0,
+    "date_from": "2026-11-21",
+    "date_to": "2026-11-21",
+    "team": "한화",
+    "home": true,
+    "origin": "대전역",
+    "departure": "16:00",
+    "departures": [],
+    "margin": 30
+  },
+  "evaluation": [
+    {
+      "game_id": "demo-2026-11-21",
+      "game": "LG @ 한화",
+      "departure": "16:00",
+      "result": "충족",
+      "allowed_seconds": 1800,
+      "deadline": "2026-11-21T16:30:00+09:00",
+      "via": null,
+      "slack_seconds": 300,
+      "arrival": "2026-11-21T16:25:00+09:00"
+    }
+  ],
+  "replan_count": 0,
+  "steps": [
+    {
+      "tool": "find_kbo_games",
+      "from": "확정 날짜 범위·구단·홈/원정 조건"
+    },
+    {
+      "tool": "estimate_drive",
+      "from": "경기 ID·확인된 구장 좌표·출발 시각"
+    },
+    {
+      "tool": "get_stadium_forecast",
+      "from": "경기 구장 ID·경기 시작 시각"
+    }
+  ],
+  "audit": {
+    "status": "normal",
+    "warnings": [],
+    "diagnosis": null
+  },
+  "documents": [],
+  "games": [],
+  "choices": [],
+  "mode": "demo"
+}

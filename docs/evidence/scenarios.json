@@ -1,0 +1,148 @@
+[
+  {
+    "input": "토요일 한화 홈경기, 대전역에서 16시 이후에 차로 출발해서 시작 30분 전까지 도착하게 짜줘.",
+    "expected": "토요일 직행 충족",
+    "actual": "11월 21일 LG @ 한화 · 대전역에서 16:00 출발하면 대전 한화생명 볼파크에 16:25:00 도착 예정입니다. 도착 마감은 16:30이고 경기는 17:00에 시작합니다.",
+    "mode": "demo",
+    "status": "ready",
+    "tool_order": [
+      "find_kbo_games",
+      "estimate_drive",
+      "get_stadium_forecast"
+    ],
+    "replans": 0,
+    "elapsed_ms": 137.8,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "11월 21일부터 22일까지 한화 홈경기, 대전역에서 16시 이후에 차로 출발해서 시작 30분 전까지 도착하게 짜줘.",
+    "expected": "사용자가 허용한 이틀 중 첫 경기 충족",
+    "actual": "11월 21일 LG @ 한화 · 대전역에서 16:00 출발하면 대전 한화생명 볼파크에 16:25:00 도착 예정입니다. 도착 마감은 16:30이고 경기는 17:00에 시작합니다.",
+    "mode": "demo",
+    "status": "ready",
+    "tool_order": [
+      "find_kbo_games"
+    ],
+    "replans": 0,
+    "elapsed_ms": 144.9,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "기존 계획에서 출발을 30분 늦춰줘. 식사는 경기 전에 가능하면 하고 싶어.",
+    "expected": "30분 늦춘 출발 시각으로 재조회 후 일요일 경기 선택",
+    "actual": "11월 22일 두산 @ 한화 · 대전역에서 16:30 출발하면 대전 한화생명 볼파크에 16:55:00 도착 예정입니다. 도착 마감은 17:30이고 경기는 18:00에 시작합니다. 식사 체류 시간이 지정되지 않아 직행으로 계산했습니다.",
+    "mode": "demo",
+    "status": "ready",
+    "tool_order": [
+      "estimate_drive",
+      "estimate_drive",
+      "get_stadium_forecast"
+    ],
+    "replans": 1,
+    "elapsed_ms": 189.8,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "11월 21일부터 26일까지 한화 홈경기 대전역에서 23시 출발, 경기 시작 30분 전 도착",
+    "expected": "미충족 후보 네 건 평가 후 중단",
+    "actual": "재계획 상한 3회에 도달했습니다. 마지막 후보는 미충족입니다. 마감보다 21300초 늦게 도착합니다. 날짜 범위, 출발 시각 또는 도착 여유 시간을 조정해 주세요.",
+    "mode": "demo",
+    "status": "unavailable",
+    "tool_order": [
+      "find_kbo_games",
+      "estimate_drive",
+      "get_stadium_forecast",
+      "estimate_drive",
+      "get_stadium_forecast",
+      "estimate_drive",
+      "get_stadium_forecast",
+      "estimate_drive",
+      "get_stadium_forecast"
+    ],
+    "replans": 3,
+    "elapsed_ms": 394.7,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "11월 23일 한화 홈경기 대전역에서 14시 출발 경기 시작 30분 전 도착",
+    "expected": "구장 예보 실패와 이동 계획을 함께 표시",
+    "actual": "11월 23일 KIA @ 한화 · 대전역에서 14:00 출발하면 대전 한화생명 볼파크에 14:25:00 도착 예정입니다. 도착 마감은 17:30이고 경기는 18:00에 시작합니다. 예보 · 테스트 데이터에서 해당 시각의 예보가 누락되었습니다. (NO_RESULT)",
+    "mode": "demo",
+    "status": "ready",
+    "tool_order": [
+      "find_kbo_games",
+      "estimate_drive",
+      "get_stadium_forecast"
+    ],
+    "replans": 0,
+    "elapsed_ms": 136.8,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "토요일 한화 홈경기 대전역에서 15시 30분 출발, 식사 30분, 경기 시작 30분 전 도착",
+    "expected": "식당 체류 후 두 번째 구간을 조회하고 마감과 같은 시각에 도착",
+    "actual": "11월 21일 LG @ 한화 · 대전역에서 15:30 출발하면 대전 한화생명 볼파크에 16:30:00 도착 예정입니다. 도착 마감은 16:30이고 경기는 17:00에 시작합니다.",
+    "mode": "demo",
+    "status": "ready",
+    "tool_order": [
+      "find_kbo_games",
+      "search_places",
+      "estimate_drive",
+      "estimate_drive",
+      "get_stadium_forecast"
+    ],
+    "replans": 0,
+    "elapsed_ms": 221.3,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "이 서비스는 어떻게 사용해?",
+    "expected": "Tool 호출 없이 사용법 안내",
+    "actual": "응원 구단, 관람 날짜, 출발지와 시각, 경기 시작 몇 분 전에 도착할지 알려주세요. 예를 들어 ‘토요일 한화 홈경기, 대전역에서 16시 출발, 경기 30분 전 도착’이라고 입력하세요.",
+    "mode": "demo",
+    "status": "info",
+    "tool_order": [],
+    "replans": 0,
+    "elapsed_ms": 37.0,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "한화 홈경기에 가고 싶어",
+    "expected": "새 세션은 날짜·출발지를 다시 질문",
+    "actual": "관람 날짜 또는 날짜 범위, 출발지, 출발 가능 시각, 경기 시작 전 도착 여유 시간(분)을(를) 알려주세요.",
+    "mode": "demo",
+    "status": "clarify",
+    "tool_order": [],
+    "replans": 0,
+    "elapsed_ms": 32.2,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "토요일 한화 홈경기, 대전역에서 16시 이후에 차로 출발해서 시작 30분 전까지 도착하게 짜줘.",
+    "expected": "설정 누락을 실제 API 모드에서 안내",
+    "actual": "백엔드 .env에서 GMS_KEY 설정 후 서버를 재시작해주세요. (MISSING_API_KEY)",
+    "mode": "live",
+    "status": "unavailable",
+    "tool_order": [
+      "find_kbo_games"
+    ],
+    "replans": 0,
+    "elapsed_ms": 94.7,
+    "difference": "기대와 일치"
+  },
+  {
+    "input": "토요일 한화 홈경기, 대전역에서 16시 이후에 차로 출발해서 시작 30분 전까지 도착하게 짜줘.",
+    "expected": "로거를 분리해도 정상 완주",
+    "actual": "11월 21일 LG @ 한화 · 대전역에서 16:00 출발하면 대전 한화생명 볼파크에 16:25:00 도착 예정입니다. 도착 마감은 16:30이고 경기는 17:00에 시작합니다.",
+    "mode": "demo",
+    "status": "ready",
+    "tool_order": [
+      "find_kbo_games",
+      "estimate_drive",
+      "get_stadium_forecast"
+    ],
+    "replans": 0,
+    "elapsed_ms": 10.7,
+    "difference": "기대와 일치"
+  }
+]

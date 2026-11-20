@@ -1,0 +1,167 @@
+{
+  "find_kbo_games": {
+    "success_fields": [
+      "games",
+      "start_date",
+      "end_date",
+      "queried_start_date",
+      "queried_end_date",
+      "coverage_notice",
+      "url"
+    ],
+    "invalid": "INVALID_INPUT",
+    "missing_key": "MISSING_API_KEY"
+  },
+  "estimate_drive": {
+    "success_fields": [
+      "game_id",
+      "seconds",
+      "meters",
+      "departure",
+      "url"
+    ],
+    "invalid": "INVALID_INPUT",
+    "missing_key": "MISSING_API_KEY"
+  },
+  "search_places": {
+    "success_fields": [
+      "places"
+    ],
+    "invalid": "INVALID_INPUT",
+    "missing_key": "MISSING_API_KEY"
+  },
+  "get_stadium_forecast": {
+    "success_fields": [
+      "stadium_id",
+      "name",
+      "address",
+      "base_time",
+      "at",
+      "pop",
+      "temperature",
+      "precipitation_type",
+      "url"
+    ],
+    "invalid": "INVALID_INPUT",
+    "missing_key": "MISSING_API_KEY"
+  },
+  "partial_demo_coverage": {
+    "requested_range": [
+      "2026-11-29",
+      "2026-12-02"
+    ],
+    "queried_range": [
+      "2026-11-29",
+      "2026-11-30"
+    ],
+    "coverage_notice": "요청 기간은 2026-11-29~2026-12-02이며, 데모 데이터로 조회한 기간은 2026-11-29~2026-11-30입니다.",
+    "schedule_answer": "한국시간 경기 일정\n2026-11-29 18:00 · KIA @ 한화 · 대전 한화생명 볼파크 · 예정\n2026-11-30 18:00 · LG @ 한화 · 대전 한화생명 볼파크 · 예정\n요청 기간은 2026-11-29~2026-12-02이며, 데모 데이터로 조회한 기간은 2026-11-29~2026-11-30입니다.",
+    "plan_answer": "11월 29일 KIA @ 한화 · 대전역에서 16:00 출발하면 대전 한화생명 볼파크에 16:25:00 도착 예정입니다. 도착 마감은 17:30이고 경기는 18:00에 시작합니다.\n요청 기간은 2026-11-29~2026-12-02이며, 데모 데이터로 조회한 기간은 2026-11-29~2026-11-30입니다.",
+    "out_of_range": {
+      "code": "NO_RESULT",
+      "message": "요청 기간 2026-12-01~2026-12-07은 데모 제공 기간 2026-11-19~2026-11-30 밖이라 조회할 수 없습니다.",
+      "retryable": false
+    }
+  },
+  "graph_nodes": [
+    "__start__",
+    "analyse",
+    "plan",
+    "discover",
+    "evaluate",
+    "replan",
+    "finish",
+    "respond",
+    "review_discovery",
+    "review_candidate",
+    "repair",
+    "__end__"
+  ],
+  "model_decisions": [
+    {
+      "session_id": "075a4ffe-304b-47fc-a321-9a9dac287e53",
+      "request_id": "b9dfcd35-7a98-47b4-97a7-4f649eb84a59",
+      "at": "2026-11-20T15:05:16.180277+09:00",
+      "sequence": 2,
+      "kind": "llm_call",
+      "stage": "planner",
+      "reason": "규칙만으로 분류되지 않은 요청 해석"
+    },
+    {
+      "session_id": "075a4ffe-304b-47fc-a321-9a9dac287e53",
+      "request_id": "b9dfcd35-7a98-47b4-97a7-4f649eb84a59",
+      "at": "2026-11-20T15:05:16.198120+09:00",
+      "sequence": 3,
+      "kind": "decision",
+      "stage": "analyse",
+      "success": true,
+      "output": {
+        "intent": "help"
+      },
+      "reason": "사용자가 플래너에서 할 수 있는 일을 물었습니다."
+    }
+  ],
+  "failed_logger": {
+    "chat_status": "ready",
+    "audit": "insufficient",
+    "events_visible": 25
+  },
+  "persisted_equals_emitted": true,
+  "registry": [
+    "find_kbo_games",
+    "search_places",
+    "estimate_drive",
+    "get_stadium_forecast",
+    "list_calendar_events",
+    "register_calendar_event",
+    "search_kbo_knowledge",
+    "list_saved_plans"
+  ],
+  "log_detail_methods": [
+    "get",
+    "delete"
+  ],
+  "missing_conditions": {
+    "status": "clarify",
+    "answer": "관람 날짜 또는 날짜 범위, 출발지, 출발 가능 시각, 경기 시작 전 도착 여유 시간(분)을(를) 알려주세요.",
+    "worker_llm_calls": 0
+  },
+  "saved_plan_list": {
+    "empty": [],
+    "missing_session": 422,
+    "invalid_session": 422
+  },
+  "missing_route_duration": {
+    "game_id": "demo-2026-11-21",
+    "game": "LG @ 한화",
+    "departure": "16:00",
+    "result": "판단 보류",
+    "allowed_seconds": 1800,
+    "deadline": "2026-11-21T16:30:00+09:00",
+    "via": null,
+    "reason": "이동 시간 또는 거리 누락",
+    "forecast": {
+      "ok": true,
+      "data": {
+        "stadium_id": "daejeon",
+        "name": "대전 한화생명 볼파크",
+        "address": "대전광역시 중구 대종로 373",
+        "base_time": "2026-11-19T11:00:00+09:00",
+        "at": "2026-11-21T17:00:00+09:00",
+        "pop": 20,
+        "temperature": 17.0,
+        "precipitation_type": null,
+        "url": "https://www.data.go.kr/data/15084084/openapi.do"
+      },
+      "source": "테스트 데이터 · 기상청 단기예보",
+      "fetched_at": "2026-11-20T14:56:14.652525+09:00",
+      "worker": {
+        "tool": "get_stadium_forecast",
+        "action": "completed",
+        "attempts": 1,
+        "error_code": null
+      }
+    }
+  },
+  "model_decision_source": "GMS HTTP 응답 모의 · FastAPI 대화 실행 및 SQLite 로그 상세 재조회"
+}
